@@ -52,7 +52,7 @@ class UploadFileRequest extends BaseRequest
         }
 
         return [
-            'disk' => ['sometimes', 'string', new DiskExistsRule()],
+            'disk' => ['sometimes', 'string', new DiskExistsRule($this)],
             'path' => ['required', 'string'],
             'file' => array_merge(
                 $rules,

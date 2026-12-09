@@ -20,7 +20,7 @@ class DeleteFileRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'disk' => ['sometimes', 'string', new DiskExistsRule()],
+            'disk' => ['sometimes', 'string', new DiskExistsRule($this)],
             'paths' => ['required', 'array'],
             'paths.*' => ['required', 'string', new ExistsInFilesystem($this)],
         ];

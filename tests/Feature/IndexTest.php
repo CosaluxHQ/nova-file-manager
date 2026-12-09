@@ -95,6 +95,32 @@ it('can retrieve files from tool with a custom filesystem', function () {
         ]);
 });
 
+it('accepts the "default" disk the UI sends back for a tool with a custom filesystem', function () {
+    Nova::$tools = [
+        NovaFileManager::make()
+            ->filesystem(fn () => Storage::build([
+                'driver' => 'local',
+                'root' => storage_path('framework/testing/disks/public/users/42'),
+            ])),
+    ];
+
+    Storage::disk($this->disk)->put('users/42/'.($path = 'needle-'.Str::random().'.txt'), Str::random());
+
+    actingAs($this->user)
+        ->getJson(uri: route('nova-file-manager.data').'?'.Arr::query(['disk' => 'default', 'search' => 'needle']))
+        ->assertOk()
+        ->assertJson(['disk' => 'default', 'files' => [['path' => $path]]]);
+});
+
+it('rejects the "default" disk without a custom filesystem', function () {
+    getJson(uri: route('nova-file-manager.data').'?'.Arr::query(['disk' => 'default']))
+        ->assertJsonValidationErrors([
+            'disk' => [
+                __('nova-file-manager::validation.disk.missing', ['disk' => 'default']),
+            ],
+        ]);
+});
+
 it('can retrieve files from field with a custom filesystem', function () {
     Nova::resources([
         TestResourceWithOnDemandFilesystem::class,

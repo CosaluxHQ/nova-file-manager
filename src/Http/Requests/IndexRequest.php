@@ -12,7 +12,7 @@ class IndexRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'disk' => ['sometimes', 'string', new DiskExistsRule()],
+            'disk' => ['sometimes', 'string', new DiskExistsRule($this)],
             'path' => ['sometimes', 'string', new ExistsInFilesystem($this)],
             'page' => ['sometimes', 'numeric', 'min:1'],
             'perPage' => ['sometimes', 'numeric', 'min:1'],

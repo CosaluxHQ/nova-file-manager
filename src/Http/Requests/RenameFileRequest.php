@@ -22,7 +22,7 @@ class RenameFileRequest extends BaseRequest
     public function rules(): array
     {
         return [
-            'disk' => ['sometimes', 'string', new DiskExistsRule()],
+            'disk' => ['sometimes', 'string', new DiskExistsRule($this)],
             'from' => ['required', 'string', new ExistsInFilesystem($this)],
             'to' => ['required', 'string', new MissingInFilesystem($this)],
         ];
